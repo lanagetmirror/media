@@ -1,0 +1,18 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec_overrides.yaml
+*.iml
+.idea/
+.vscode/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Test media (large, downloaded separately; see test/media/README.md)
+test/media/files/
+test/media/reports/
+
+# OS
+.DS_Store
+Thumbs.db
