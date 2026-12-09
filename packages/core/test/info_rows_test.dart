@@ -1,6 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 import 'package:media_core/media_core.dart';
-import 'package:media_desktop/info_panel.dart';
 
 void main() {
   test('info rows flag resampling and name the decoder', () {

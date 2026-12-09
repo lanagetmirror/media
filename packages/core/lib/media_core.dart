@@ -4,6 +4,7 @@ library;
 
 export 'src/engine.dart';
 export 'src/formats.dart';
+export 'src/info_rows.dart';
 export 'src/playback_info.dart';
 export 'src/probe.dart';
 export 'src/settings.dart';
