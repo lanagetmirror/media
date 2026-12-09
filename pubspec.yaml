@@ -1,0 +1,10 @@
+# Root of the pub workspace. One `flutter pub get` here resolves every
+# package below with a single, shared set of dependency versions.
+name: media_workspace
+publish_to: none
+environment:
+  sdk: ^3.10.0
+workspace:
+  - packages/core
+  - apps/desktop
+  - apps/mobile

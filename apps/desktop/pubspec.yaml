@@ -1,0 +1,29 @@
+name: media_desktop
+description: Media player for Windows.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  media_core:
+    path: ../../packages/core
+  media_kit: ^1.2.6
+  media_kit_video: ^2.0.1
+  # Bundles the LGPL libmpv build (FFmpeg + dav1d + libplacebo + libass).
+  media_kit_libs_video: ^1.0.7
+  file_selector: ^1.1.0
+  desktop_drop: ^0.8.4  # 0.9 needs cross_file 0.4, which file_selector does not support yet
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

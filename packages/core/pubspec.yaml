@@ -1,0 +1,16 @@
+name: media_core
+description: Shared playback engine, format probing and settings for the desktop and mobile apps.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+
+# Pure Dart (no Flutter), so the headless media checker can run with `dart run`.
+dependencies:
+  media_kit: ^1.2.6
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
