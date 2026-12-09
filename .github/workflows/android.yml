@@ -3,8 +3,11 @@ name: Android APK
 on:
   push:
     branches: ['claude/**', main]
-    paths: ['apps/mobile/**', 'packages/core/**', 'pubspec.*', '.github/workflows/android.yml']
+    paths: ['apps/mobile/**', 'packages/core/**', 'pubspec.*', '.github/workflows/android.yml', 'docs/ANDROID_INSTALL.md']
   workflow_dispatch:
+
+permissions:
+  contents: write  # to publish the APK download
 
 jobs:
   build:
@@ -54,3 +57,17 @@ jobs:
           name: MediaPlayer-android
           path: out/*.apk
           retention-days: 30
+
+      # One rolling pre-release, so the newest APK is always one tap away on
+      # a phone (no zip to unpack). Replaced on every successful build.
+      - name: Publish "android-latest" download
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --yes --cleanup-tag || true
+          gh release create android-latest out/*.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Android test build ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
+            --notes "Test build from branch ${GITHUB_REF_NAME}. Install steps: docs/ANDROID_INSTALL.md"
